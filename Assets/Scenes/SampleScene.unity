@@ -619,6 +619,9 @@ GameObject:
   - component: {fileID: 488994151}
   - component: {fileID: 488994150}
   - component: {fileID: 488994149}
+  - component: {fileID: 488994155}
+  - component: {fileID: 488994154}
+  - component: {fileID: 488994153}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -721,6 +724,64 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &488994153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488994148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4ef095982387884bb2c90a5a7be2824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  moveSpeed: 6
+  dashForce: 12
+  dashCooldown: 2
+  boostMultiplier: 1.5
+  boostDuration: 5
+--- !u!54 &488994154
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488994148}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &488994155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488994148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7176bd9c7f73454d8e64fddc41d44b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCollector
+  round: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &677884063
 GameObject:
   m_ObjectHideFlags: 0
@@ -1670,6 +1731,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1681505724}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1709003357 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9096662555654686041, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
+  m_PrefabInstance: {fileID: 1617763869322816527}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1740790298
 GameObject:
   m_ObjectHideFlags: 0
@@ -1834,7 +1900,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Crystal
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -8620420351895365924, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7099596318669541303, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
@@ -1855,13 +1922,55 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7099596318669541303, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1140042933}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9096662555654686041, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1617763869322816533}
+    - targetCorrespondingSourceObject: {fileID: 9096662555654686041, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1617763869322816532}
   m_SourcePrefab: {fileID: 100100000, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
 --- !u!4 &1617763869322816528 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7099596318669541303, guid: d4f7a0a1462ae084d9d1d839baaf9b3c, type: 3}
   m_PrefabInstance: {fileID: 1617763869322816527}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1617763869322816532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709003357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64cf9061dd8b1414a8f9f3b6d191b024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
+  crystalPrefab: {fileID: 0}
+  goldenPrefab: {fileID: 0}
+  area: {fileID: 0}
+  spawnInterval: 1.5
+  maxAlive: 5
+  goldenChance: 0.15
+--- !u!114 &1617763869322816533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709003357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ac6449154e7da47869c7133e7996f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Crystal
+  points: 10
+  isGolden: 0
+  lifetime: 8
+  growTime: 0.5
+  blinkBefore: 2
+  rotateSpeed: 60
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
